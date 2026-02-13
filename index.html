@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine's Card</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: radial-gradient(circle at top left, #ffe6f0, #e6f7ff);
+      text-align: center;
+      padding: 50px;
+      overflow: hidden;
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      display: inline-block;
+      animation: fadeIn 1.5s ease;
+    }
+    .heart {
+      color: hotpink;
+      font-size: 28px;
+      font-weight: bold;
+      animation: pulse 2s infinite;
+    }
+    .message {
+      margin: 20px 0;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    .buttons button {
+      margin: 10px;
+      padding: 12px 24px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .yes {
+      background-color: #4CAF50;
+      color: white;
+    }
+    .no {
+      background-color: #f44336;
+      color: white;
+    }
+    .buttons button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 15px rgba(255,105,180,0.6);
+    }
+    .footer {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #ff69b4;
+      animation: float 3s infinite alternate;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    @keyframes pulse {
+      0% {transform: scale(1);}
+      50% {transform: scale(1.2);}
+      100% {transform: scale(1);}
+    }
+    @keyframes float {
+      from {transform: translateY(0);}
+      to {transform: translateY(-10px);}
+    }
+    @keyframes flyHearts {
+      0% {transform: translateY(0) scale(0.5); opacity: 1;}
+      100% {transform: translateY(-200px) scale(1.5); opacity: 0;}
+    }
+    .floating-heart {
+      position: absolute;
+      font-size: 24px;
+      color: hotpink;
+      animation: flyHearts 2s forwards;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="heart">Happy Valentines Day Mahal💗</div>
+    <div class="message">Will you be my Forever?</div>
+    <div class="buttons">
+      <button id="yesBtn" class="yes">Yes</button>
+      <button id="noBtn" class="no">No</button>
+    </div>
+    <div class="footer">Hi mahal I hope you like it po mwuah😘</div>
+  </div>
+
+  <script>
+    let yesBtn = document.getElementById("yesBtn");
+    let noBtn = document.getElementById("noBtn");
+    let noTapCount = 0;
+
+    // Function to create floating hearts
+    function createHeart(x, y) {
+      let heart = document.createElement("div");
+      heart.className = "floating-heart";
+      heart.style.left = x + "px";
+      heart.style.top = y + "px";
+      heart.textContent = "❤";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 2000);
+    }
+
+    // Yes button → go to next page
+    yesBtn.addEventListener("click", function(e) {
+      createHeart(e.pageX, e.pageY);
+      setTimeout(() => {
+        window.location.href = "next.html"; // replace with your actual page
+      }, 1000);
+    });
+
+    // No button behavior
+    noBtn.addEventListener("click", function(e) {
+      noTapCount++;
+      createHeart(e.pageX, e.pageY);
+
+      // Make Yes button bigger each time
+      let currentScale = 1 + noTapCount * 0.2;
+      yesBtn.style.transform = `scale(${currentScale})`;
+
+      // After 5 taps, turn No into Yes
+      if (noTapCount >= 5) {
+        noBtn.textContent = "Yes";
+        noBtn.classList.remove("no");
+        noBtn.classList.add("yes");
+        noBtn.addEventListener("click", function() {
+          window.location.href = "next.html";
+        });
+      }
+    });
+  </script>
+</body>
+</html>
